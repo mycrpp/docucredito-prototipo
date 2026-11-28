@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prototipo de DocuCrédito: recepción y validación digital de documentos para solicitudes de crédito con OCR.">
+<title>DocuCrédito · Prototipo</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <div class="logo">Banco Demo · DocuCrédito</div>
+  <span class="tag">Prototipo para validar requisitos</span>
+  <nav>
+    <button data-view="cliente" class="active">Cliente</button>
+    <button data-view="analista">Analista <span class="badge" id="bQueue">0</span></button>
+    <button data-view="ejecutivo">Ejecutivo</button>
+    <button data-view="admin">Administración</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= CLIENTE ================= -->
+  <section id="cliente" class="view active">
+    <div class="grid">
+      <div class="card">
+        <h2>Hola, Camila. Prepara los documentos para tu crédito <span class="req">RF-01</span></h2>
+        <p class="sub">Elige el crédito y tu perfil: te mostramos exactamente qué documentos necesitas. Puedes subirlos o fotografiarlos con tu celular.</p>
+        <div class="row2">
+          <div><label for="selProducto">Tipo de crédito</label>
+            <select id="selProducto"><option>Consumo</option><option>Automotriz</option><option selected>Hipotecario</option></select></div>
+          <div><label for="selLaboral">Situación laboral</label>
+            <select id="selLaboral"><option selected>Dependiente</option><option>Independiente</option></select></div>
+          <div><label for="selCivil">Estado civil</label>
+            <select id="selCivil"><option>Soltero(a)</option><option selected>Casado(a)</option></select></div>
+        </div>
+        <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+          <h3 style="margin:0">Tu checklist <span class="req">RF-07</span></h3>
+          <span class="sub" style="margin:0" id="avanceTxt"></span>
+        </div>
+        <div class="progress"><span id="avanceBar" style="width:0%"></span></div>
+        <div class="doclist" id="docList"></div>
+        <input type="file" id="fileInput" class="hidden-file" accept=".pdf,.jpg,.jpeg,.png,image/*" capture="environment">
+        <div id="expedienteMsg"></div>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Resultado del último documento <span class="req">RF-03</span><span class="req">RF-04</span></h3>
+          <div id="ocrPanel" class="sub">Sube un documento para ver cómo el OCR lo clasifica y extrae sus datos.</div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3>Mensajes del banco <span class="req">RF-06</span></h3>
+          <div id="inbox" class="sub">No tienes mensajes.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ANALISTA ================= -->
+  <section id="analista" class="view">
+    <div class="grid" style="grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)">
+      <div class="card">
+        <h2>Cola de revisión <span class="req">RF-05</span></h2>
+        <p class="sub">Documentos que el sistema no pudo aprobar solo (RN-03), del más antiguo al más nuevo.</p>
+        <div class="queue" id="queue"></div>
+      </div>
+      <div class="card" id="reviewPanel"><p class="sub">Selecciona un documento de la cola.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= EJECUTIVO ================= -->
+  <section id="ejecutivo" class="view">
+    <div class="card">
+      <h2>Mis clientes · expedientes en curso <span class="req">RF-07</span><span class="req">RF-08</span></h2>
+      <p class="sub">El ejecutivo solo ve a sus propios clientes (RNF-02). Cuando un expediente queda validado, se envía al sistema core y aparece el aviso.</p>
+      <div class="scroll"><table class="list"><thead><tr><th>Cliente</th><th>Producto</th><th>Avance</th><th>Estado</th><th>Entrega al core</th><th></th></tr></thead><tbody id="tblExp"></tbody></table></div>
+      <div id="ejecAviso"></div>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN ================= -->
+  <section id="admin" class="view">
+    <div class="kpis">
+      <div class="kpi"><div class="v" id="kDocs">0</div><div class="l">Documentos procesados hoy</div></div>
+      <div class="kpi"><div class="v" id="kAuto">0 %</div><div class="l">Aprobados sin intervención</div></div>
+      <div class="kpi"><div class="v" id="kCola">0</div><div class="l">En cola de revisión</div></div>
+      <div class="kpi"><div class="v" id="kVal">0</div><div class="l">Expedientes validados</div></div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2>Matriz documental <span class="req">RF-01</span><span class="req">RN-01</span></h2>
+        <p class="sub">Documentos exigidos por producto. Las condiciones de perfil se aplican además: dependiente → liquidaciones; independiente → declaración de impuestos; casado(a) en hipotecario → libro de familia.</p>
+        <div class="scroll"><table class="list matrix"><thead><tr><th>Documento</th><th>Consumo</th><th>Automotriz</th><th>Hipotecario</th></tr></thead><tbody id="tblMatrix"></tbody></table></div>
+        <div class="row2" style="margin-top:6px">
+          <div><label for="cfgVig">Vigencia máx. de certificados (días)</label><input id="cfgVig" type="number" min="1" value="30"></div>
+          <div><label for="cfgUmbral">Umbral de confianza OCR (%)</label><input id="cfgUmbral" type="number" min="50" max="100" value="85"></div>
+          <div style="display:flex;align-items:flex-end"><button class="btn primary" id="btnCfg">Guardar configuración</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Bitácora de auditoría <span class="req">RNF-02</span></h2>
+        <p class="sub">Vista del Oficial de Cumplimiento (UC-11): cada acceso, corrección y decisión queda registrada y no se puede editar.</p>
+        <div class="scroll"><table class="list"><thead><tr><th>Hora</th><th>Usuario</th><th>Acción</th></tr></thead><tbody id="tblLog"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Prototipo no funcional para coordinar con los stakeholders. El OCR, el correo y la integración con el sistema core están simulados; los documentos y datos son ficticios y se pierden al cerrar la página.</footer>
+<div class="toast" id="toast"></div>
+
+<script src="js/reglas.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "docucredito-prototipo",
+  "version": "1.0.0",
+  "description": "Prototipo de DocuCrédito: recepción y validación digital de documentos para solicitudes de crédito con OCR (Trabajo Integrado de Ingeniería de Requisitos).",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/reglas.test.js",
+    "start": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}
