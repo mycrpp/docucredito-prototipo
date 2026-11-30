@@ -2,6 +2,8 @@
 
 Prototipo del sistema web **Proyecto Digitalización**, que digitaliza la recepción y validación de la documentación necesaria para iniciar una solicitud de crédito, con OCR. Forma parte del *Trabajo Integrado de Ingeniería de Requisitos* (sección 7: prototipo con vibe coding).
 
+**Sitio publicado:** https://mycrpp.github.io/proyecto-digitalizacion/
+
 El prototipo es un sitio estático (HTML, CSS y JavaScript sin dependencias): no necesita instalar nada ni compilar. El OCR, el correo y la integración con el sistema core están **simulados**, y todos los datos son ficticios.
 
 ## Qué muestra
@@ -38,17 +40,17 @@ Elige **una** de estas tres opciones. Todas son gratuitas para un proyecto como 
 
 ### Opción A · GitHub Pages (recomendada: queda con pruebas automáticas)
 
-1. Crea un repositorio nuevo en GitHub (por ejemplo `docucredito-prototipo`) y sube esta carpeta:
+1. Crea un repositorio nuevo en GitHub (por ejemplo `proyecto-digitalizacion`) y sube esta carpeta:
    ```bash
    git init -b main
    git add .
    git commit -m "Prototipo Proyecto Digitalización"
-   git remote add origin https://github.com/TU-USUARIO/docucredito-prototipo.git
+   git remote add origin https://github.com/TU-USUARIO/proyecto-digitalizacion.git
    git push -u origin main
    ```
 2. En el repositorio, ve a **Settings → Pages** y en *Source* elige **GitHub Actions**.
 3. El workflow `.github/workflows/deploy-pages.yml` se ejecuta en cada push a `main`: primero corre las pruebas y, si pasan, publica el sitio. Puedes verlo en la pestaña **Actions**.
-4. La URL queda así: `https://TU-USUARIO.github.io/docucredito-prototipo/`.
+4. La URL queda así: `https://TU-USUARIO.github.io/proyecto-digitalizacion/`.
 
 > Si el repositorio es privado, GitHub Pages requiere un plan pago; con un repositorio público funciona gratis.
 
@@ -69,7 +71,7 @@ Si en cambio conectas el repositorio de GitHub a Netlify, el archivo `netlify.to
 ## Estructura
 
 ```
-docucredito-prototipo/
+proyecto-digitalizacion/
 ├── index.html                  Estructura de las 4 vistas
 ├── css/styles.css              Estilos (responsive desde 360 px)
 ├── js/reglas.js                Reglas de negocio RN-01, RN-02, RN-03 (sin DOM, probadas)
