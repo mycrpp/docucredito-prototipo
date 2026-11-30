@@ -38,7 +38,7 @@
   let seleccion = null;
 
   function auditar(usuario, accion) { bitacora.unshift({ t: hora(), usuario, accion }); }
-  auditar("camila.rojas (cliente)", "Inicio de sesión con segundo factor");
+  auditar("usuario (cliente)", "Inicio de sesión con segundo factor");
 
   function docsRequeridos() {
     return R.requeridos(matriz, $("#selProducto").value, $("#selLaboral").value, $("#selCivil").value);
@@ -91,7 +91,7 @@
     const previo = expediente.docs[tipo];
     const esReemplazo = previo && previo.estado === "Rechazado";
     expediente.docs[tipo] = { estado: "Procesando", hora: hora() };
-    auditar("camila.rojas (cliente)", `Carga «${D.DOCUMENTOS[tipo]}»${nombreArchivo ? " (" + nombreArchivo + ")" : " (ejemplo)"}${esReemplazo ? " como reemplazo" : ""}`);
+    auditar("usuario (cliente)", `Carga «${D.DOCUMENTOS[tipo]}»${nombreArchivo ? " (" + nombreArchivo + ")" : " (ejemplo)"}${esReemplazo ? " como reemplazo" : ""}`);
     renderAll();
     $("#ocrPanel").innerHTML = `<div class="note info">Clasificando el documento y extrayendo sus campos…</div>`;
     setTimeout(() => {

@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const { CONFIG_INICIAL, formatearFecha, leerFecha, requeridos, validar } = require("../js/reglas.js");
 
 const HOY = new Date(2026, 10, 27);
-const CLIENTE = { nombre: "CAMILA ANDREA ROJAS FUENTES", rut: "12.345.678-5" };
+const CLIENTE = { nombre: "USUARIO DE PRUEBA", rut: "12.345.678-5" };
 const haceDias = (n) => formatearFecha(new Date(HOY.getTime() - n * 864e5));
 const MATRIZ = {
   cedula: { Consumo: true, Automotriz: true, Hipotecario: true },

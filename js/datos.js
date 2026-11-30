@@ -22,7 +22,7 @@
     nacimiento: { Consumo: false, Automotriz: false, Hipotecario: true }
   };
 
-  const CLIENTE = { nombre: "CAMILA ANDREA ROJAS FUENTES", rut: "12.345.678-5", corto: "Camila Rojas" };
+  const CLIENTE = { nombre: "USUARIO DE PRUEBA", rut: "12.345.678-5", corto: "Usuario" };
 
   // Fecha fija para que la demostración sea reproducible
   const HOY = new Date(2026, 10, 27);
