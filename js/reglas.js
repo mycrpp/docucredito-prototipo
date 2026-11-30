@@ -1,5 +1,5 @@
 /*
- * DocuCrédito · Reglas de negocio (sin dependencias del navegador).
+ * Proyecto Digitalización · Reglas de negocio (sin dependencias del navegador).
  * Se usan en la página y en las pruebas automáticas (tests/reglas.test.js).
  *
  *  RN-01  Matriz documental por producto y perfil      -> requeridos()

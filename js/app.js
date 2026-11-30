@@ -1,5 +1,5 @@
 /*
- * DocuCrédito · Lógica de la interfaz del prototipo.
+ * Proyecto Digitalización · Lógica de la interfaz del prototipo.
  * Cada vista indica en pantalla el ID del requisito que implementa.
  */
 (function () {
@@ -221,7 +221,7 @@
       <td><span class="pill ${stCls(e.estado)}">${e.estado}</span></td><td>${esc(e.core)}</td>
       <td>${e.estado === "Validado" ? `<button class="btn ghost" title="El análisis del crédito está fuera del alcance de este proyecto" disabled>Iniciar solicitud</button>` : ""}</td></tr>`).join("");
     $("#ejecAviso").innerHTML = expediente.validado
-      ? `<div class="note ok"><b>Aviso:</b> el expediente de ${esc(expediente.cliente)} quedó validado el ${expediente.validado} y ya está en el sistema core. Puedes iniciar la solicitud de crédito (proceso fuera del alcance de DocuCrédito).</div>` : "";
+      ? `<div class="note ok"><b>Aviso:</b> el expediente de ${esc(expediente.cliente)} quedó validado el ${expediente.validado} y ya está en el sistema core. Puedes iniciar la solicitud de crédito (proceso fuera del alcance del Proyecto Digitalización).</div>` : "";
   }
 
   /* ---------- vista administración: RF-01, RN-01, RNF-02 ---------- */

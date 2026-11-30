@@ -1,5 +1,5 @@
 /*
- * DocuCrédito · Datos de ejemplo del prototipo.
+ * Proyecto Digitalización · Datos de ejemplo del prototipo.
  * Todo es ficticio: el OCR está simulado con resultados predefinidos por tipo de documento.
  */
 (function (global) {

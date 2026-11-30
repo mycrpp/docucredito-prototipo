@@ -1,7 +1,7 @@
 {
   "name": "docucredito-prototipo",
   "version": "1.0.0",
-  "description": "Prototipo de DocuCrédito: recepción y validación digital de documentos para solicitudes de crédito con OCR (Trabajo Integrado de Ingeniería de Requisitos).",
+  "description": "Prototipo del Proyecto Digitalización: recepción y validación digital de documentos para solicitudes de crédito con OCR (Trabajo Integrado de Ingeniería de Requisitos).",
   "private": true,
   "scripts": {
     "test": "node --test tests/reglas.test.js",

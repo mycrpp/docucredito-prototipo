@@ -1,6 +1,6 @@
-# DocuCrédito · Prototipo
+# Proyecto Digitalización · Prototipo
 
-Prototipo del sistema web **DocuCrédito**, que digitaliza la recepción y validación de la documentación necesaria para iniciar una solicitud de crédito, con OCR. Forma parte del *Trabajo Integrado de Ingeniería de Requisitos* (sección 7: prototipo con vibe coding).
+Prototipo del sistema web **Proyecto Digitalización**, que digitaliza la recepción y validación de la documentación necesaria para iniciar una solicitud de crédito, con OCR. Forma parte del *Trabajo Integrado de Ingeniería de Requisitos* (sección 7: prototipo con vibe coding).
 
 El prototipo es un sitio estático (HTML, CSS y JavaScript sin dependencias): no necesita instalar nada ni compilar. El OCR, el correo y la integración con el sistema core están **simulados**, y todos los datos son ficticios.
 
@@ -42,7 +42,7 @@ Elige **una** de estas tres opciones. Todas son gratuitas para un proyecto como 
    ```bash
    git init -b main
    git add .
-   git commit -m "Prototipo DocuCrédito"
+   git commit -m "Prototipo Proyecto Digitalización"
    git remote add origin https://github.com/TU-USUARIO/docucredito-prototipo.git
    git push -u origin main
    ```
